@@ -23,4 +23,4 @@
 
 * https://www.highintegritysystems.com/rtos/what-is-an-rtos/
 * http://dev.ti.com/tirex/content/simplelink_academy_cc2640r2sdk_1_12_00_00/modules/rtos_concepts/rtos_concepts.html#additional-resources
-* 
+* [Renesas - HW-RTOS and RTOS Tutorials](https://www.youtube.com/watch?v=b8I6y8sjhLw&list=PLgUXqPkOStPvUaPu-E6azm77i_Vj9AwX8)
