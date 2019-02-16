@@ -74,4 +74,29 @@ The aims of CMSIS include:
 
 # Chapter 3.Technical Overview
 
+* Three-stage pipeline
+  * instruction fetch,
+  * decode,
+  * and execution
+* 32-bit address -> 4G address space
+* Instruction set
+  * Thumb (16-bit thumb instruction and the newer 32-bit thumb instruction)
+  * Thumb-2 : allow mixture of 16-bit and 32-bit instructions.
+* Bus interfaces on the cortex-m3/m4 processor
+  * I-CODE: Primarily for program memory (Address from 0x0 to 0x1FFFFFFF)
+  * D-CODE: Primarily for program memory (Address from 0x0 to 0x1FFFFFFF)
+  * System: Primarily for RAM and peripherals (Address from 0x20000000 to 0xFFFFFFFF)
+  * PPB: External Private Peripheral Bus (Address from 0xE0040000 to 0xE00FFFFF)
+  * DAP: Debug Access Port
+* Low power
+* Memory Protection Unit (MPU)
+  * Divide the memory space into a number of region and define the access permission for each of them.
+  * Can set up MPU to protect data used by OS kernel.
+* OS Support
+  * built-in system tick timer called SysTick
+  * stacked pointers
+    * Main Stack Pointer (MSP): OS kernel and interrupt use it.
+    * Process Stack Pointer (PSP): Application use it.
+  * privileged / non-privileged operation modes
+
 # Chapter 4. Architecture
