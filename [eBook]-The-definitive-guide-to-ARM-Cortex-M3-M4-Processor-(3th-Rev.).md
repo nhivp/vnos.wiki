@@ -113,4 +113,79 @@ The aims of CMSIS include:
         * Thread mode: When executing normal application code
             * privileged thread mode
             * unprivileged thread mode
+    * The separation of privileged and unprivileged thread mode is to provide a mechanism to safe-guard memory accesses.
+        * e.g: OS kernel vs application task
+    * 
 
+### Registers
+
+> Similarly to almost all other processors, registers inside the processor core to perform data processing and control.
+
+* 16 general purpose register (32-bit)
+    * R0 - R12
+        * R0 - R7: low register
+        * R8 - R12: high register
+    * R13, SP (stack pointer): The selection of stack pointer is determined by special control register (CONTROL)
+        * Main stack pointer (MSP): used in Handler Mode
+        * Process stack pointer (PSP): used in Thread Mode
+    * R14, LR (link register)
+        * holding the return address when calling a function or subroutine
+    * R15, PC (program counter)
+* Special registers
+    * These registers contain the processor status and define the operation states and interrupt/exception masking.
+    * Special registers are not memory mapped, and can be accessed using special register access instructions such as MSR and MRS.
+        ```MRS <reg>, <special_reg>; Read special register into register
+        MSR <special_reg>, <reg>; write to special register```
+
+    * Program status registers: All APSR, EPSR, and IPSR combined to xPSR
+        * Application PSR (APSR)
+        * Execution PSR (EPSR)
+        * Interrupt PSR (IPSR)
+    * *PRIMASK, FAULTMASK, and BASEPRI registers* are used for exception or interrupt masking.
+        * PRIMASK: 
+            * enable/disable all exceptions apart from NMI and HardFault exception. 
+            * Used for enable/disable all interrupts for a time critical process.
+        * FAULTMASK: 
+            * blocks all exceptions apart from NMI exception. 
+            * Used to suppress the trigger of further faults during fault handling.
+        * BASEPRI: 
+            * enable/disbale interrupt based on the priority level of interrupt. Interrupts that have the same or lower priority level still allow exceptions.
+
+        ```
+        x = __get_BASEPRI();   // Read BASEPRI register
+        x = __get_PRIMARK();   // Read PRIMASK register
+        x = __get_FAULTMASK(); // Read FAULTMASK register
+        __set_BASEPRI(x);      // Set new value for BASEPRI
+        __set_PRIMASK(x);      // Set new value for PRIMASK
+        __set_FAULTMASK(x);    // Set new value for FAULTMASK
+        __disable_irq();       // Set PRIMASK, disable IRQ
+        __enable_irq();        // Clear PRIMASK, enable IRQ
+        ```
+
+        ```
+        MRS r0, BASEPRI ; Read BASEPRI register into R0
+        MRS r0, PRIMASK ; Read PRIMASK register into R0
+        MRS r0, FAULTMASK ; Read FAULTMASK register into R0
+        MSR BASEPRI, r0 ; Write R0 into BASEPRI register
+        MSR PRIMASK, r0 ; Write R0 into PRIMASK register
+        MSR FAULTMASK, r0 ; Write R0 into FAULTMASK register
+        ```
+    
+    * CONTROL register
+        * nPRIV (bit 0)
+            * 0: privileged level in thread mode
+            * 1: unprivileged level in thread mode
+        * SPSEL (bit 1)
+            * 0: Thread mode uses MSP
+            * 1: Thread mode uses PSP
+        * FPCA (bit 2)
+            * 0: FPU has not been used in the current context.
+        
+        ```
+        x = __get_CONTROL(); // Read the current value of CONTROL
+        __set_CONTROL(x); // Set the CONTROL value to x
+        ```
+
+### Memory
+
+### Interrupts and exceptions
