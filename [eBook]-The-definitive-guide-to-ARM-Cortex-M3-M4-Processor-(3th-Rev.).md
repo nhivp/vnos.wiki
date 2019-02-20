@@ -100,3 +100,17 @@ The aims of CMSIS include:
   * privileged / non-privileged operation modes
 
 # Chapter 4. Architecture
+
+### Programmer’s model
+
+* Operation states and modes
+    * The processor have 2 operation states and 2 modes.
+    * Operation states:
+        * Debug state: When the processor is halted
+        * Thumb state: If the processor is running program code
+    * Operation modes
+        * Handler mode: When executing an exception handler, such as ISR
+        * Thread mode: When executing normal application code
+            * privileged thread mode
+            * unprivileged thread mode
+
